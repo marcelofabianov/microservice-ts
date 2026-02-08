@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import { User } from "@user/domain/user";
 import { UserRepositoryPort } from "@/user/port/repository";
 
@@ -5,8 +6,8 @@ export class InMemoryUserRepository implements UserRepositoryPort {
   private readonly users: Map<string, User> = new Map();
 
   async registerUser(user: User): Promise<void> {
-    this.users.set(user.id, user);
-    console.log(`User ${user.name} registered successfully.`);
+    this.users.set(user.id.toString(), user);
+    console.log(`User ${user.name.toString()} registered successfully.`);
   }
 
   async findById(id: string): Promise<User | null> {
@@ -18,11 +19,11 @@ export class InMemoryUserRepository implements UserRepositoryPort {
   }
 
   async update(user: User): Promise<void> {
-    if (!this.users.has(user.id)) {
-      throw new Error(`User with id ${user.id} not found`);
+    if (!this.users.has(user.id.toString())) {
+      throw new Error(`User with id ${user.id.toString()} not found`);
     }
-    this.users.set(user.id, user);
-    console.log(`User ${user.name} updated successfully.`);
+    this.users.set(user.id.toString(), user);
+    console.log(`User ${user.name.toString()} updated successfully.`);
   }
 
   async delete(id: string): Promise<void> {

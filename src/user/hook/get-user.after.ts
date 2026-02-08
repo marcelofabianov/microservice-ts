@@ -9,10 +9,10 @@ export const getUserAfterCallback = async (
     return [];
   }
 
-  const event = new UserFoundEvent(output.user.id, {
-    id: output.user.id,
-    name: output.user.name,
-    email: output.user.email,
+  const event = new UserFoundEvent(output.user.id.toString(), {
+    id: output.user.id.toString(),
+    name: output.user.name.toString(),
+    email: output.user.email.toString(),
   });
 
   return [event];
